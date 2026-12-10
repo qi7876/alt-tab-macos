@@ -21,7 +21,6 @@ enum StartupRecovery {
         precondition(Thread.isMainThread)
         guard policy.beginFailure() else { return }
         Logger.error { "Mandatory input unavailable: \(reason)" }
-        ProTransitionManager.shared.suspendForRecovery()
         App.hideUi()
         KeyboardEvents.stopForRecovery()
         CursorEvents.stopForRecovery()

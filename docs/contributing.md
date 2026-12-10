@@ -8,7 +8,7 @@ This document gives a technical overview of the project, for newcomers who want 
 
 This project has minimal dependency on Xcode-only features (e.g. InterfaceBuilder, Playgrounds). You can build it by doing:
 
-* `scripts/codesign/setup_local.sh` to generate a local self-signed certificate, to avoid having to re-check the `System Preferences > Security & Privacy` permissions on every build
+* Create a local self-signed Code Signing certificate named `Local Self-Signed` in Keychain Access (`/System/Library/CoreServices/Applications/Keychain Access.app` > Certificate Assistant > Create a Certificate) and trust it for Code Signing, to avoid having to re-check `System Settings > Privacy & Security` permissions on every build
 * Either open `alt-tab-macos.xcodeproj` with Xcode, or use the CLI: `xcodebuild -project alt-tab-macos.xcodeproj -scheme Debug` to build the .app with the `Debug` build configuration
 
 ## Mac development

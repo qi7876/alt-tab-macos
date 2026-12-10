@@ -7,6 +7,7 @@ IDEWorkspaceChecks.plist
 /node_modules/
 /DerivedData/
 /build/
+__pycache__/
 /vendor/*/.build/
 /vendor/*/.swiftpm/
 /vendor/*/Package.resolved
@@ -17,6 +18,5 @@ codesign.key
 codesign.p12
 /.claude/*
 !/.claude/skills/
-/config/local.xcconfig
 /scripts/l10n/missing-translations.json
 /ai/output/
