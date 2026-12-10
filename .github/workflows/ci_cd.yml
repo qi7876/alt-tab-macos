@@ -49,8 +49,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: scripts/replace_environment_variables_in_app.sh
-        env:
-          APPCENTER_SECRET: ${{ secrets.APPCENTER_SECRET }}
       - run: scripts/codesign/setup_ci_master.sh
         env:
           APPLE_P12_CERTIFICATE: ${{ secrets.APPLE_P12_CERTIFICATE }}
@@ -61,12 +59,6 @@ jobs:
           APPLE_ID: ${{ secrets.APPLE_ID }}
           APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-      - run: scripts/upload_symbols_to_appcenter.sh
-        env:
-          APPCENTER_TOKEN: ${{ secrets.APPCENTER_TOKEN }}
-      - run: scripts/update_appcast.sh
-        env:
-          SPARKLE_ED_PRIVATE_KEY: ${{ secrets.SPARKLE_ED_PRIVATE_KEY }}
       - run: scripts/update_readme_and_website.sh
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

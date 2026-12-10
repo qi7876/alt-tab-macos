@@ -5,6 +5,7 @@ class PreferencesMigrations {
     /// Production keeps `.standard`; behavior is unchanged.
     static var defaults = UserDefaults.standard
     private(set) static var didUpdate = false
+    private(set) static var isFreshInstall = false
 
     static func removeCorruptedPreferences() {
         // from v5.1.0+, there are crash reports of users somehow having their hold shortcuts set to ""
@@ -19,7 +20,7 @@ class PreferencesMigrations {
         let preferencesKey = "preferencesVersion"
         let existingVersion = Self.defaults.string(forKey: preferencesKey)
         didUpdate = isVersionUpgrade(from: existingVersion, to: App.version)
-        ProTransitionState.markFreshInstallIfUnknown(existingVersion == nil)
+        isFreshInstall = existingVersion == nil
         if let versionInPlist = existingVersion {
             if versionInPlist != "#VERSION#" && versionInPlist.compare(App.version, options: .numeric) != .orderedDescending {
                 updateToNewPreferences(versionInPlist)
